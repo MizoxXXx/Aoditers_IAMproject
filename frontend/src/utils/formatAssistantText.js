@@ -1,0 +1,17 @@
+export const formatAssistantText = (text) => text
+  .replace(/!\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])/g, '')
+  .replace(/<img\b[^>]*\/?>/gi, '')
+  .replace(/^[ \t]{0,3}#{1,6}[ \t]*/gm, '')
+  .replace(/^[ \t]*[-*+][ \t]+/gm, '• ')
+  .replace(/^[ \t]*(\d+)[.)][ \t]+/gm, '$1. ')
+  .replace(/^[ \t]*>[ \t]?/gm, '')
+  .replace(/^[ \t]*(```+|~~~+).*$/gm, '')
+  .replace(/^[ \t]*[-*_]{3,}[ \t]*$/gm, '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/`([^`]+)`/g, '$1')
+  .replace(/\*\*(.*?)\*\*/g, '$1')
+  .replace(/__(.*?)__/g, '$1')
+  .replace(/\*(.*?)\*/g, '$1')
+  .replace(/_(.*?)_/g, '$1')
+  .replace(/\n{3,}/g, '\n\n')
+  .trim();

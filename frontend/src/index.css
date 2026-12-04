@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-light: #FFFFFF;
+    --accent-1: #61AFEF;
+    --accent-2: #98C379;
+    --dark-bg: #282C34;
+    --dark-surface: #21252B;
+    --dark-raised: #2C313A;
+    --dark-border: #3E4451;
+    --dark-text: #ABB2BF;
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+/* Custom crisp enterprise scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334778;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475f9e;
+}
+
+/* Print styling for audit reports */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #audit-report,
+  #audit-report * {
+    visibility: visible !important;
+  }
+
+  #audit-report {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #audit-report .no-print {
+    display: none !important;
+  }
+
+  #audit-report,
+  #audit-report * {
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #audit-report {
+    page-break-inside: auto;
+  }
+
+  #audit-report section,
+  #audit-report > div,
+  #audit-report table,
+  #audit-report tr,
+  #audit-report td,
+  #audit-report th {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  #audit-report p,
+  #audit-report li,
+  #audit-report dd {
+    orphans: 3;
+    widows: 3;
+  }
+
+  #audit-report table {
+    width: 100%;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+}
+
+.dark [class*="dark:bg-[#161F36]"] {
+  background-color: var(--dark-bg) !important;
+}
+
+.dark [class*="dark:bg-[#212F52]"] {
+  background-color: var(--dark-surface) !important;
+}
+
+.dark [class*="dark:bg-[#2A3C68]"],
+.dark [class*="dark:bg-[#1B2643]"] {
+  background-color: var(--dark-raised) !important;
+}
+
+.dark [class*="dark:bg-[#BBE7FC]"] {
+  background-color: var(--accent-1) !important;
+}
+
+.dark [class*="dark:border-[#2E3F6E]"] {
+  border-color: var(--dark-border) !important;
+}
+
+.dark [class*="dark:text-[#BBE7FC]"] {
+  color: var(--accent-1) !important;
+}
+
+.dark [class*="dark:text-[#D4FAF5]"] {
+  color: var(--accent-2) !important;
+}
+
+.dark [class*="dark:bg-[#BBE7FC]"][class*="dark:text-[#212F52]"] {
+  color: var(--dark-bg) !important;
+}
